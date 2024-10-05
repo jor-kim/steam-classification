@@ -48,3 +48,17 @@ We expect to find clusters of games that will allow us to group existing games a
 \[2\] I. Horppu et al., Automatic Classification of Games using Support Vector Machine, 2021\. doi:10.48550/arXiv.2105.05674
 
 \[3\] K. Arora, “Council post: The Gaming Industry: A behemoth with unprecedented global reach,” Forbes, [https://www.forbes.com/councils/forbesagencycouncil/2023/11/17/the-gaming-industry-a-behemoth-with-unprecedented-global-reach/](https://www.forbes.com/councils/forbesagencycouncil/2023/11/17/the-gaming-industry-a-behemoth-with-unprecedented-global-reach/) (accessed Oct. 4, 2024).  
+
+# Extra
+## Gantt Chart
+
+<iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ27TA-M6cmcdQgtp4tdk-wQx2eDZxXVxB6ab5FuPg6JqNK3Akz_z1cG9-JHDcJ6w/pubhtml?widget=true&amp;headers=false"></iframe>
+
+## Contribution Table
+
+| Name | Proposal Contributions |
+| ----- | ----- |
+| Joseph Seo | Report |
+| Jade Spooner | Introduction, Dataset, Report |
+| Nick Unger | Video Presentation |
+| Jordan Kim | Literature review, Methods |
