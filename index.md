@@ -52,7 +52,6 @@ We expect to find clusters of games that will allow us to group existing games a
 # Extra
 ## Gantt Chart
 
-<iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ27TA-M6cmcdQgtp4tdk-wQx2eDZxXVxB6ab5FuPg6JqNK3Akz_z1cG9-JHDcJ6w/pubhtml?widget=true&amp;headers=false"></iframe>
 
 ## Contribution Table
 
