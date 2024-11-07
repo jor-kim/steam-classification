@@ -1,0 +1,52 @@
+app_id,title,date_release,win,mac,linux,rating,positive_ratio,user_reviews,price_final,price_original,discount,steam_deck
+772160,4 for the Money Demo,2018-01-17,True,False,False,Very Positive,91,61,0.0,0.0,0.0,True
+434430,Abbot's Book Demo,2016-04-04,True,False,False,Very Positive,88,198,0.0,0.0,0.0,True
+1413540,Amarok Dreams Demo,2020-10-06,True,False,False,Mixed,60,69,0.0,0.0,0.0,True
+1019100,Attack on Titan 2 - A.O.T.2 - Demo,2019-05-07,True,False,False,Very Positive,88,118,0.0,0.0,0.0,True
+1209860,BDSM: Big Drunk Satanic Massacre Demo,2020-03-23,True,False,False,Very Positive,83,167,0.0,0.0,0.0,True
+49610,Beat Hazard Demo,2010-04-21,True,False,False,Positive,93,15,0.0,0.0,0.0,True
+273450,Blackguards Demo,2014-01-22,True,True,False,Mostly Positive,76,13,0.0,0.0,0.0,True
+1600320,Brisk Square Demo,2021-06-04,True,False,False,Very Positive,83,77,0.0,0.0,0.0,True
+225580,Cabela's® Dangerous Hunts 2013 Demo,2012-12-19,True,False,False,Mixed,50,10,0.0,0.0,0.0,True
+791300,Canek: Quest for Corn [Demo],2018-02-16,True,False,False,Positive,81,27,0.0,0.0,0.0,True
+298920,Croixleur Sigma Demo,2014-05-06,True,False,False,Mixed,58,17,0.0,0.0,0.0,True
+589120,Danganronpa V3: Killing Harmony Demo Ver.,2017-08-25,True,False,False,Very Positive,94,1638,0.0,0.0,0.0,True
+551960,DatavizVR Demo,2016-12-05,True,False,False,Positive,92,13,0.0,0.0,0.0,True
+1100510,Demo,2019-06-28,True,False,False,Mostly Positive,70,144,0.0,0.0,0.0,True
+2232060,Desktop Dungeons: Rewind - Daily Demo,2023-01-25,True,False,False,Mostly Positive,79,24,0.0,0.0,0.0,True
+831230,Doors Quest Demo,2018-04-20,True,False,False,Very Positive,86,95,0.0,0.0,0.0,True
+823420,Erinye Demo,2018-04-07,True,False,False,Very Positive,89,83,0.0,0.0,0.0,True
+1520110,Etched Memories Demo,2021-02-22,True,False,False,Mixed,68,107,0.0,0.0,0.0,True
+237130,Final Exam Demo,2013-11-05,True,False,False,Positive,83,12,0.0,0.0,0.0,True
+1249200,Ghostrunner Demo,2020-05-06,True,False,False,Very Positive,93,3289,0.0,0.0,0.0,True
+246440,Lilly Looking Through Demo,2013-08-28,True,True,False,Positive,100,14,0.0,0.0,0.0,True
+1194740,MetaWare High School (Demo),2020-04-02,True,True,False,Overwhelmingly Positive,97,572,0.0,0.0,0.0,True
+1836450,Monster Hunter Rise: Sunbreak Demo,2022-06-14,True,False,False,Very Positive,82,1062,0.0,0.0,0.0,True
+1560890,Morkredd Prøve (Demo),2021-03-25,True,False,False,Positive,84,13,0.0,0.0,0.0,True
+628440,Multiplayer FPS Demo,2017-07-06,True,False,False,Mixed,53,199,0.0,0.0,0.0,True
+880283,OMSI 2 Add-on München City - Demo,2019-04-18,True,False,False,Mixed,61,119,0.0,0.0,0.0,True
+316870,OTTTD Demo,2014-08-06,True,True,False,Mostly Positive,75,20,0.0,0.0,0.0,True
+219520,Omerta - City of Gangsters Demo,2013-01-31,True,False,False,Mixed,61,13,0.0,0.0,0.0,True
+1394090,Power of Ten - Demo,2020-09-23,True,False,False,Positive,97,47,0.0,0.0,0.0,True
+1095450,Puzzle Walker (Demo),2019-06-25,True,False,False,Mixed,68,35,0.0,0.0,0.0,True
+498290,Racket:Nx Demo,2016-08-17,True,False,False,Positive,100,10,0.0,0.0,0.0,True
+222500,Rail Adventures - VR Tech Demo,2016-08-25,True,False,False,Mixed,47,38,0.0,0.0,0.0,True
+708370,Reboant Demo,2017-11-22,True,False,False,Mixed,61,55,0.99,0.99,0.0,True
+431320,Recourse Demo,2016-03-29,True,False,False,Positive,100,10,0.0,0.0,0.0,True
+1142180,SE VR World Demo,2019-09-08,True,False,False,Very Positive,82,56,0.0,0.0,0.0,True
+2128530,Signal & Echo: Iris is Missing (demo),2022-11-02,True,False,False,Positive,100,28,0.0,0.0,0.0,True
+1605230,Spaceship - Visual Effect Graph Demo,2021-10-04,True,True,True,Positive,81,11,0.0,0.0,0.0,True
+703430,Star Rangers VR - Free Demo,2017-09-15,True,False,False,Mixed,58,24,0.0,0.0,0.0,True
+335180,StarMade Demo,2014-12-04,True,True,True,Mixed,60,20,0.0,0.0,0.0,True
+414050,State of Extinction Demo,2015-12-21,True,False,False,Mostly Negative,30,10,0.0,0.0,0.0,True
+1030760,SteamDolls - Order Of Chaos : Concept Demo,2019-11-07,True,False,False,Very Positive,84,112,0.0,0.0,0.0,True
+868940,The Curious Study of Dr. Blackwood:  A VR Tech Demo,2019-04-26,True,False,False,Positive,84,25,0.0,0.0,0.0,True
+2092620,The Dark Egg Demo,2022-08-28,True,False,False,Very Positive,97,189,0.0,0.0,0.0,True
+247750,The Stanley Parable Demo,2013-10-10,True,True,True,Very Positive,91,1842,0.0,0.0,0.0,True
+1578030,UNBEATABLE: DEMO TAPES,2021-05-07,False,False,False,Very Positive,100,82,5.99,5.99,0.0,True
+307810,Violett Demo,2014-06-11,True,True,True,Mixed,55,20,0.0,0.0,0.0,True
+1457790,Voice of Cards: The Isle Dragon Roars Demo,2021-09-24,True,False,False,Mixed,48,70,0.0,0.0,0.0,True
+1543590,Wildshape - Map Editor (free demo),2021-04-09,True,True,True,Mostly Positive,74,83,0.0,0.0,0.0,True
+1539780,Winning Love by Daylight [Ep 1 Demo],2021-09-07,True,False,False,Very Positive,89,130,0.0,0.0,0.0,True
+1005970,iVRy Driver for SteamVR DEMO (PSVR Lite Edition),2019-01-23,True,False,False,Mixed,43,30,0.0,0.0,0.0,True
+890070,秋色的記憶(體驗版) / Fall...in Love (Demo),2018-07-26,True,False,False,Very Positive,92,149,0.0,0.0,0.0,True
