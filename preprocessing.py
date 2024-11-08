@@ -27,8 +27,8 @@ df = pd.read_csv('./playtime_ip.csv')
 
 #df.to_csv('playtime_ip.csv', index=False)
 #newdf = df[df['title'].str.contains(r'\b({0})\b'.format('costume'), case=False, regex=True)]
-newdf = df[df['title'].str.contains('cosplay', case=False, regex=True)]
+newdf = df[df['title'].str.contains('bra', case=False, regex=True)]
 #newdf = df.sort_values('title')
-newdf.to_csv('cosplay.csv', index=False)
+newdf.to_csv('test_hltb.csv', index=False)
 
 
