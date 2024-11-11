@@ -6,20 +6,20 @@ from sklearn.preprocessing import MinMaxScaler
 import seaborn as sns
 import matplotlib.pyplot as plt
 import re
+import csv
 
 def findWholeWord(w):
     return re.compile(r'\b({0})\b'.format(w), flags=re.IGNORECASE).search
 
 to_delete = ['soundtrack', 'art book', 'dlc']
 
-def swap_columns(data_frame, col1, col2, col3):
-    colnames = data_frame.columns.tolist()
-    i1, i2, i3 = colnames.index(col1), colnames.index(col2), colnames.index(col3)
-    print(np.array([colnames[i3], colnames[i2], colnames[i1]]))
-    colnames[i1], colnames[i2], colnames[i3] = np.sort(np.array([colnames[i3], colnames[i2], colnames[i1]]), axis = None)
-    return data_frame[colnames]
-
 df = pd.read_csv('./playtime.csv')
+new_times = pd.read_csv('./output.csv')
+df['playtime_main'] = new_times['playtime_main']
+df['playtime_extras'] = new_times['playtime_extras']
+df = df.drop(columns=['playtime_completion'])
+
+df.to_csv('games_fixed_playtimes', index=False)
 #extradf = pd.read_csv('./extra.csv')
 #df['playtime_main'] = float('nan')
 #df['playtime_extras'] = float('nan')
@@ -40,12 +40,31 @@ df = pd.read_csv('./playtime.csv')
 #colnames = df.columns.tolist()
 #i1, i2, i3 = colnames.index('playtime_main'), colnames.index('playtime_extras'), colnames.index('playtime_completion')
 #colnames[i3], colnames[i2], colnames[i1]= np.sort([colnames[i1], colnames[i2],colnames[i3]])
-df = swap_columns(df, 'playtime_main', 'playtime_extras', 'playtime_completion')
+#df = swap_columns(df, 'playtime_main', 'playtime_extras', 'playtime_completion')
 
 #df[::-1].apply(np.sort(['playtime_main', 'playtime_extras', 'playtime_completion']), axis=1)
-
-#df = df.sort_values(by=['playtime_main', 'playtime_extras', 'playtime_completion'], axis=1, inplace=True)
 #print(df)
 
-df.to_csv('playtime_ip.csv', index=False)
+#newdf.to_csv('just_playtime.csv', index=False)
+
+#with open('playtime_ip.csv') as f_input, open('output.csv', 'w', newline='') as f_output:
+ #   csv_input = csv.reader(f_input)
+#    header = next(csv_input)
+#    csv_output = csv.writer(f_output)
+#    csv_output.writerow(header)
+#    
+#    for row in csv_input:
+#        sorted_row = np.array(sorted(map(float, row)))  # convert to integers and sort
+#       sorted_row = sorted_row[sorted_row != 0.0]
+#        if len(sorted_row) < 2:
+#           if len(sorted_row) == 1:
+#               sorted_row.resize(2)
+#               sorted_row[1] = sorted_row[0]
+#            else:
+#                sorted_row = [1.0, 1.0]
+#        if len(sorted_row) == 3:
+#            sorted_row = [sorted_row[0], sorted_row[1]]
+#        csv_output.writerow(sorted_row)
+
+#df.to_csv('playtime_ip.csv', index=False)
 
