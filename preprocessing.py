@@ -13,7 +13,7 @@ def findWholeWord(w):
 to_delete = ['soundtrack', 'art book', 'dlc']
 
 
-df = pd.read_csv('./playtime_ip.csv')
+df = pd.read_csv('./games_playtime.csv')
 #extradf = pd.read_csv('./extra.csv')
 #df['playtime_main'] = float('nan')
 #df['playtime_extras'] = float('nan')
@@ -27,8 +27,11 @@ df = pd.read_csv('./playtime_ip.csv')
 
 #df.to_csv('playtime_ip.csv', index=False)
 #newdf = df[df['title'].str.contains(r'\b({0})\b'.format('costume'), case=False, regex=True)]
-newdf = df[df['title'].str.contains('bra', case=False, regex=True)]
+#newdf = df[df['title'].str.contains('bra', case=False, regex=True)]
 #newdf = df.sort_values('title')
-newdf.to_csv('test_hltb.csv', index=False)
+#newdf.to_csv('test_hltb.csv', index=False)
+
+print(df.isnull().sum())
+
 
 
