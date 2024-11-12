@@ -1,6 +1,9 @@
 # Introduction
 
-With over 3 billion gamers worldwide and bringing in more revenue than all other forms of entertainment, video games have become one of the most popular forms of entertainment in the world (Arora, 2024). With more games being created now than ever before, it's become difficult to search for a new favorite game.   
+With over 3 billion gamers worldwide and bringing in more revenue than all other forms of entertainment, video games have become one of the most popular forms of entertainment in the world (Arora, 2024). With more games being created now than ever before, it's become difficult to search for a new favorite game.
+
+## Problem
+
 Steam, the largest PC game platform, has a own recommendation system where they display games similar to one a player owns. However, this system regularly displays popular games that avid users will already know about, and often are not very similar. Additionally, Steam has a categorical tagging system to label games, but it is still too restrictive and too difficult to search with. Knowing these issues, our group aims to create a clustering tool to group games into more niche categories.
 
 ## Literature Review
@@ -31,9 +34,9 @@ The algorithms that we have identified as potentially useful are:
 * **HDBSCAN** \- A clustering algorithm that hierarchically clusters its points. This would be excellent for creating both broad and more specific groups to understand what games may not be close together but still related.  
 * **Content-Based Filtering** \- A recommendation algorithm where, given a set of items, it will recommend the most similar item. This is incredibly useful for someone requesting a game similar to 2 or 3 other games.
 
-- **Data Preprocessing Method Implemented:** We implemented the proposed pre-processing method, cleaning the dataset via removing irrelevant data points such as duplicate games, soundtracks, art books, and software. Furthermore, we removed unimportant dimensions that we did not expect to influence the quality of the recommendations from the prior dataset, such as discounts and augmented prices. We also added additional quantitative dimensions, such as playtime, to the dataset by integrating data from How Long to Beat. Finally, as a large proportion of our data turned out to not have sufficient data, we deleted these points such as to not overgeneralize our data, and to cull our data set further as to not have too many values.
+- **Data Preprocessing Method Implemented:** We implemented multiple proposed pre-processing methods. Firstly, we cleaned the dataset via removing irrelevant data points such as duplicate games, soundtracks, art books, and software. This required combing the dataset algorithmically as well as manually to find keywords that would indicate superfluous data. Furthermore, we removed unimportant dimensions that we did not expect to influence the quality of the recommendations from the prior dataset, such as discounts and augmented prices.  The Kaggle dataset we were using was far from perfect for providing us relevant information as we began to analyze it. Therefore, we also added additional quantitative dimensions, such as playtime, to the dataset by integrating data from the website How Long to Beat. This required additional data-scraping through How Long to Beat’s API. Finally, as a large proportion of our data turned out to not have sufficient data, we deleted these points such as to not overgeneralize our data, and to cull our data set further as to not have too many values. Values assumed to be invalid or inaccurate were also cleaned and edited to be more accurate, such as the playtime of a game showing to take longer to complete the main story than completing all side-quests due to the user driven nature of How Long to Beat.
 
-- **ML Algorithm / Model Implemented / Supervised Learning or Unsupervised Method Implemented:** We chose to implement Naive Bayes as it appeared to be a better model for recommendation systems than the ones we had originally proposed due to both being faster, easier to implement, and more suited towards the number of parameters we had. Naive Bayes is a supervised learning algorithm, meaning the data has already been sorted into groups. In this case, the games have already been classified by the label given to their average ratings on Steam. This made Naive Bayes an ideal model to implement at least for our project midpoint, as it would allow us to assess how viable the project was in the short term and what we would need to change without investing too much too early on.
+- **ML Algorithm / Model Implemented / Supervised Learning or Unsupervised Method Implemented:** We chose to implement Naive Bayes as it appeared to be a better model for recommendation systems than the ones we had originally proposed. We thought Naive Bayes would end up being faster, easier to implement, and more suited to the number of parameters we had. Naive Bayes is a supervised learning algorithm, meaning the data has already been sorted into groups. In this case, the games have already been classified by the label given to their average ratings on Steam. This made Naive Bayes an ideal model to implement at least for our project midpoint, as it would allow us to assess how viable the project was in the short term and what we would need to change without investing too much too early on.
 
 # Goal
 
@@ -45,10 +48,10 @@ These analyses will yield the following metrics:
 
 We expect to find clusters of games that will allow us to group existing games and theoretical games that are searched. We’ll also identify what classifications are made to games that may not have proper classification prior.
 
-- **Visualizations: ![][image1]**  
+- **Visualizations: Inside assets / Confusion Matrix
 - **Quantitative Metrics:** As stated below, our quantitative metrics include accuracy, for which our model did not do well. While our accuracy for our training data was very high, at 99.84%, our accuracy for our testing data turned out much lower, at a low 15.77%. This indicates to us that our model was overfitting our training data. To address this, we could decrease the number of dimensions by removing less relevant features.  
 - **Analysis of Algorithm / Model:** Ultimately, our implementation of Naive Bayes did not result in a model that was accurately able to predict the average rating of a game based on its price point. Our model accuracy score was a measly 15.77%, meaning that it only correctly predicted the rating of a game less than 16% percent of the time. We will likely need to pursue other models to achieve better accuracy in predicting recommendations for games based on different parameters. Our visualization shows this, showing that it frequently does not label the reviews correctly based on the original model.  
-- **Next Steps:** We plan to refine the Naive Bayes model, ensuring that our model is accurately inputting and transformation data such that we increase our accuracy. We also plan to implement our other quantitative metrics such that we can ensure that our models are actually performing as expected. Finally, we will implement two other models to try to figure out what works best for the recommendation system.
+- **Next Steps:** We plan to refine the Naive Bayes model, ensuring that our model is accurately inputting and transformation data such that we increase our accuracy. We also plan to implement our other quantitative metrics such that we can ensure that our models are actually performing as expected. Additional preprocessing should also be performed to see if normalization of data may help, as well as additional dimensions such as Steam tags and genre being useful for categorization. Finally, we will implement two other models to try to figure out what works best for the recommendation system. Text analysis and cleaning will also be necessary for other models.
 
 # References
 
@@ -72,5 +75,3 @@ We expect to find clusters of games that will allow us to group existing games a
 | Jade Spooner | Preprocessing |
 | Nick Unger | Model / Algorithm Implementation |
 | Jordan Kim | Results and Discussion |
-
-[image1]:(CS-4641-Steam/tree/main/assets/Confusion_Matrix.png)
