@@ -6,6 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.naive_bayes import GaussianNB
 import category_encoders as ce
+from sklearn.model_selection import cross_val_score
 
 
 
@@ -89,7 +90,27 @@ print(y_test.shape)
 cm = confusion_matrix(y_test, y_pred)
 cm_matrix = pd.DataFrame(data=cm)
 
-sns.heatmap(cm_matrix, annot=True, fmt='d', cmap='YlGnBu')
-# print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(y_test[:, 1], y_pred[:, 1])))
+cm_matrix = pd.DataFrame(data=cm, columns=np.unique(y_test), index=np.unique(y_test))
+
+# Create heatmap
+plt.figure(figsize=(8, 6))  # Adjust the size if necessary
+sns.heatmap(cm_matrix, annot=True, fmt='d', cmap='Blues', 
+            xticklabels=np.unique(y_test), yticklabels=np.unique(y_test), 
+            cbar=False, annot_kws={"size": 14})
+
+# Add labels and title
+plt.xlabel('Predicted', fontsize=14)
+plt.ylabel('True', fontsize=14)
+plt.title('Confusion Matrix', fontsize=16)
+plt.tight_layout()  # To ensure everything fits without overlap
+
+# Show the plot
+plt.show()
+
+#sns.heatmap(cm_matrix, annot=True, fmt='d', cmap='YlGnBu')
+#print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(y_test[:, 1], y_pred[:, 1])))
+#cross_scores = cross_val_score(gnb, X_train, y_train, cv = 10, scoring='accuracy')
+
+#print('Cross-validation scores:{}'.format(cross_scores))
 # print('Top K Accuracy Score: {0:0.4f}'.format(top_k_accuracy_score(y_test[:, 1], y_pred[:, 1])))
 # print('V-Measure Score: {0:0.4f}'.format(v_measure_score(y_test[:, 1], y_pred[:, 1])))
