@@ -49,7 +49,7 @@ These analyses will yield the following metrics:
 We expect to find clusters of games that will allow us to group existing games and theoretical games that are searched. We’ll also identify what classifications are made to games that may not have proper classification prior.
 
 - **Visualization: 
-- ![image](new_cm.png "Confusion Matrix")
+![image](new_cm.png "Confusion Matrix")
 - **Quantitative Metrics:** The quantitative metrics we found were the accuracy, Cohen Kappa, and V-Measure score of this model.
     - Accuracy: 88.62%
     - Cohen Kappa: 84.99%
