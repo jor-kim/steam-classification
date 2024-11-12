@@ -9,6 +9,8 @@ Classification analysis on games has been performed a number of times before. Xi
 
 # Method
 
+![image](Confusion_Matrix.png)
+
 ## Database
 
 We plan to use a Kaggle database of all Steam games, which includes the game’s title, description, Steam tags, price, release date, user rating, and user reviews. We will also use the website “How Long to Beat”, which is a database for the length of a game.
