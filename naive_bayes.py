@@ -23,11 +23,21 @@ column_names = ['Game ID', 'Game Title', 'Release Date', 'Does game run on Windo
 
 df.columns = column_names
 
+GameID = df['Game ID']
+GameTitle = df['Game Title']
 
-X = df.drop(['Average Rating'], axis=1)
+df['Release Date'] = pd.to_datetime(df['Release Date'])
+df['Year'] = df['Release Date'].dt.year
+df['Month'] = df['Release Date'].dt.month
+df['Day'] = df['Release Date'].dt.day
+
+X = df.drop(['Game ID', 'Game Title', 'Release Date', 'Average Rating'], axis=1)
+print(X)
 y = df['Average Rating']
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)
+
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0, shuffle=True)
 
 naive_bayes = GaussianNB()
 
@@ -56,18 +66,78 @@ for col in categorical:
         print(col, (X_train[col].isnull().mean()))
 
 encoder = ce.OneHotEncoder(cols= categorical)
-X_train = encoder.fit_transform(X_train)
+X_train = encoder.fit_transform(X_train, y_train)
 X_test = encoder.transform(X_test)
 # print(X_train.shape)
 # print(X_test.shape)
 
+X_train.replace({False: 0, True: 1}, inplace=True)
+X_test.replace({False: 0, True: 1}, inplace=True)
+
+print(X_train)
+
 cols = X_train.columns
+
+X_train = X_train.abs()
+X_test = X_test.abs()
+
+from sklearn import preprocessing
+
+print(X_train)
+print(X_train.shape)
+
 from sklearn.preprocessing import RobustScaler
 scaler = RobustScaler()
-X_train = scaler.fit_transform(X_train)
+X_train = scaler.fit_transform(X_train, y_train)
 X_test = scaler.transform(X_test)
 X_train = pd.DataFrame(X_train, columns=[cols])
 X_test = pd.DataFrame(X_test, columns=[cols])
+
+
+quantile_transformer = preprocessing.QuantileTransformer(random_state=0)
+X_train = quantile_transformer.fit_transform(X_train, y_train)
+X_test = quantile_transformer.transform(X_test)
+X_train = pd.DataFrame(X_train, columns=[cols])
+X_test = pd.DataFrame(X_test, columns=[cols])
+
+#from sklearn.preprocessing import PowerTransformer
+#X_train = PowerTransformer(method="box-cox").fit_transform(X_train, y_train)
+#X_test = PowerTransformer(method="box-cox").transform(X_test)
+#X_train = pd.DataFrame(X_train, columns=[cols])
+#X_test = pd.DataFrame(X_test, columns=[cols])
+
+normalizer = preprocessing.Normalizer(norm='l2')
+X_train = normalizer.fit_transform(X_train, y_train)
+X_test = normalizer.transform(X_test)
+X_train = pd.DataFrame(X_train, columns=[cols])
+X_test = pd.DataFrame(X_test, columns=[cols])
+
+#from sklearn.feature_selection import SelectKBest
+#from sklearn.feature_selection import f_classif
+
+from sklearn.feature_selection import RFECV
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold
+
+min_features_to_select = 1  # Minimum number of features to consider
+clf = LogisticRegression(max_iter=200)
+cv = StratifiedKFold(5)
+
+rfecv = RFECV(
+    estimator=clf,
+    step=1,
+    cv=cv,
+    scoring="accuracy",
+    min_features_to_select=min_features_to_select,
+    n_jobs=2,
+)
+#rfecv.fit(X_train, y_train)
+
+#print(f"Optimal number of features: {rfecv.n_features_}")
+
+#y_pred = rfecv.predict(X_test)
+
+print(X_train)
 
 # Fit the model, predict
 from sklearn.naive_bayes import GaussianNB
@@ -90,6 +160,13 @@ print(y_test.shape)
 cm = confusion_matrix(y_test, y_pred)
 cm_matrix = pd.DataFrame(data=cm)
 
+
+y_test_list = y_test.tolist()
+y_pred_list = y_pred.tolist()
+
+y_test_hash = list(map(hash, y_test_list))
+y_pred_hash = list(map(hash, y_pred_list))
+
 cm_matrix = pd.DataFrame(data=cm, columns=np.unique(y_test), index=np.unique(y_test))
 
 # Create heatmap
@@ -108,9 +185,10 @@ plt.tight_layout()  # To ensure everything fits without overlap
 plt.show()
 
 #sns.heatmap(cm_matrix, annot=True, fmt='d', cmap='YlGnBu')
-#print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(y_test[:, 1], y_pred[:, 1])))
+
 #cross_scores = cross_val_score(gnb, X_train, y_train, cv = 10, scoring='accuracy')
 
 #print('Cross-validation scores:{}'.format(cross_scores))
+# print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(y_test[:, 1], y_pred[:, 1])))
 # print('Top K Accuracy Score: {0:0.4f}'.format(top_k_accuracy_score(y_test[:, 1], y_pred[:, 1])))
 # print('V-Measure Score: {0:0.4f}'.format(v_measure_score(y_test[:, 1], y_pred[:, 1])))
