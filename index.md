@@ -12,7 +12,7 @@ Classification analysis on games has been performed a number of times before. Xi
 
 # Method
 
-![image](Confusion_Matrix.png)
+![image](Confusion_Matrix.png "Confusion Matrix")
 
 ## Database
 
