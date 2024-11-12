@@ -12,8 +12,6 @@ Classification analysis on games has been performed a number of times before. Xi
 
 # Method
 
-![image](Confusion_Matrix.png "Confusion Matrix")
-
 ## Database
 
 We plan to use a Kaggle database of all Steam games, which includes the game’s title, description, Steam tags, price, release date, user rating, and user reviews. We will also use the website “How Long to Beat”, which is a database for the length of a game.
@@ -50,10 +48,15 @@ These analyses will yield the following metrics:
 
 We expect to find clusters of games that will allow us to group existing games and theoretical games that are searched. We’ll also identify what classifications are made to games that may not have proper classification prior.
 
-- **Visualizations: Inside assets / Confusion Matrix
-- **Quantitative Metrics:** As stated below, our quantitative metrics include accuracy, for which our model did not do well. While our accuracy for our training data was very high, at 99.84%, our accuracy for our testing data turned out much lower, at a low 15.77%. This indicates to us that our model was overfitting our training data. To address this, we could decrease the number of dimensions by removing less relevant features.  
-- **Analysis of Algorithm / Model:** Ultimately, our implementation of Naive Bayes did not result in a model that was accurately able to predict the average rating of a game based on its price point. Our model accuracy score was a measly 15.77%, meaning that it only correctly predicted the rating of a game less than 16% percent of the time. We will likely need to pursue other models to achieve better accuracy in predicting recommendations for games based on different parameters. Our visualization shows this, showing that it frequently does not label the reviews correctly based on the original model.  
-- **Next Steps:** We plan to refine the Naive Bayes model, ensuring that our model is accurately inputting and transformation data such that we increase our accuracy. We also plan to implement our other quantitative metrics such that we can ensure that our models are actually performing as expected. Additional preprocessing should also be performed to see if normalization of data may help, as well as additional dimensions such as Steam tags and genre being useful for categorization. Finally, we will implement two other models to try to figure out what works best for the recommendation system. Text analysis and cleaning will also be necessary for other models.
+- **Visualization: 
+- ![image](new_cm.png "Confusion Matrix")
+- **Quantitative Metrics:** The quantitative metrics we found were the accuracy, Cohen Kappa, and V-Measure score of this model.
+    - Accuracy: 88.62%
+    - Cohen Kappa: 84.99%
+    - V-Measure: 72.68%
+
+- **Analysis of Algorithm / Model:** Our implementation worked fairly well, ending up with high scores in our quantitative measures indicating our model works well. We ended up with an accuracy of 87.87% for our training data and 88.62% for our testing data, indicating that there is no concern of underfitting or overfitting while working accurately. The high Cohen Kappa score serves as another good indication of the accuracy of our model as it agrees with the testing data set. Finally, our V-Measure Score indicates that our data is accurately clustering data points together.
+- **Next Steps:** We plan to refine the Naive Bayes model as much as possible, ensuring that our model is accurately inputting and transformation data such that we increase our quantitative measures. To do this, we plan to do additional preprocessing to see if normalization of data may help, as well as additional dimensions such as Steam tags and genre being useful for categorization. Finally, we will implement two other models to try to figure out what works best for the recommendation system. Text analysis and cleaning will also be necessary for other models.
 
 # References
 
