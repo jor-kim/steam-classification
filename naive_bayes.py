@@ -1,21 +1,24 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
+# import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.naive_bayes import GaussianNB
+import category_encoders as ce
 
 
 
-dataset = 'games_fixed_playtime.csv'
+dataset = 'games_fixed_playtimes.csv'
 df = pd.read_csv(dataset, header=None)
 
+# Removed , 'Time to finish 100%' from the end of the list as there is an element mismatch
 column_names = ['Game ID', 'Game Title', 'Release Date', 'Does game run on Windows?',
                 'Does game run on Mac?', 'Does game run on Linux?', 'Average Rating',
                 'Ratio of positive reviews', '# of user reviews', 'Current price',
                 'Does game run on Steam Deck?', 'Time to finish main story',
-                'Time to finish with extras', 'Time to finish 100%']
+                'Time to finish with extras']
+
 
 df.columns = column_names
 
@@ -28,19 +31,52 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_
 naive_bayes = GaussianNB()
 
 #naive_bayes.fit(X_train, y_train)
+# print(df.columns)
+# print(X_train.columns)
+# print(X_test.columns)
+# print(df.info())
 
-print(df.info())
+categorical = [var for var in X_train.columns if X_train[var].dtype=='O']
 
-categorical = [var for var in df.columns if df[var].dtype=='O']
+# print('There are {} categorical variables\n'.format(len(categorical)))
 
-print('There are {} categorical variables\n'.format(len(categorical)))
+# print('The categorical variables are :\n\n', categorical)
 
-print('The categorical variables are :\n\n', categorical)
+numerical = [var for var in X_train.columns if X_train[var].dtype!='O']
 
-numerical = [var for var in df.columns if df[var].dtype!='O']
+# print('There are {} numerical variables\n'.format(len(numerical)))
 
-print('There are {} numerical variables\n'.format(len(numerical)))
+# print('The numerical variables are :', numerical)
 
-print('The numerical variables are :', numerical)
+# print(df[categorical].head())
 
-print(df[categorical].head())
+for col in categorical:
+    if X_train[col].isnull().mean()>0:
+        print(col, (X_train[col].isnull().mean()))
+
+encoder = ce.OneHotEncoder(cols= categorical)
+X_train = encoder.fit_transform(X_train)
+X_test = encoder.transform(X_test)
+# print(X_train.shape)
+# print(X_test.shape)
+
+cols = X_train.columns
+from sklearn.preprocessing import RobustScaler
+scaler = RobustScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+X_train = pd.DataFrame(X_train, columns=[cols])
+X_test = pd.DataFrame(X_test, columns=[cols])
+
+# Fit the model, predict
+from sklearn.naive_bayes import GaussianNB
+gnb = GaussianNB()
+gnb.fit(X_train, y_train)
+y_pred = gnb.predict(X_test)
+print(y_pred)
+
+# Check for overfitting
+from sklearn.metrics import accuracy_score
+print('Model accuracy score: {0:0.4f}'.format(accuracy_score(y_test, y_pred)))
+print('Training set score: {:.4f}'.format(gnb.score(X_train, y_train)))
+print('Test set score: {:.4f}'.format(gnb.score(X_test, y_test)))
