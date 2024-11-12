@@ -73,4 +73,4 @@ We expect to find clusters of games that will allow us to group existing games a
 | Nick Unger | Model / Algorithm Implementation |
 | Jordan Kim | Results and Discussion |
 
-![image1](/CS-4641-Steam/assets/Confusion_Matrix.png)
+[image1]:(CS-4641-Steam/tree/main/assets/Confusion_Matrix.png)
