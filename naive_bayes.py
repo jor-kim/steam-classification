@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-# import seaborn as sns
+import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 from sklearn.naive_bayes import GaussianNB
@@ -73,10 +73,23 @@ from sklearn.naive_bayes import GaussianNB
 gnb = GaussianNB()
 gnb.fit(X_train, y_train)
 y_pred = gnb.predict(X_test)
-print(y_pred)
+# Implementing top_k_accuracy_score
+import sklearn.metrics
 
 # Check for overfitting
 from sklearn.metrics import accuracy_score
+from sklearn.metrics import top_k_accuracy_score
+from sklearn.metrics import cohen_kappa_score
+from sklearn.metrics import v_measure_score
+from sklearn.metrics import confusion_matrix
 print('Model accuracy score: {0:0.4f}'.format(accuracy_score(y_test, y_pred)))
 print('Training set score: {:.4f}'.format(gnb.score(X_train, y_train)))
 print('Test set score: {:.4f}'.format(gnb.score(X_test, y_test)))
+print(y_test.shape)
+cm = confusion_matrix(y_test, y_pred)
+cm_matrix = pd.DataFrame(data=cm)
+
+sns.heatmap(cm_matrix, annot=True, fmt='d', cmap='YlGnBu')
+# print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(y_test[:, 1], y_pred[:, 1])))
+# print('Top K Accuracy Score: {0:0.4f}'.format(top_k_accuracy_score(y_test[:, 1], y_pred[:, 1])))
+# print('V-Measure Score: {0:0.4f}'.format(v_measure_score(y_test[:, 1], y_pred[:, 1])))
