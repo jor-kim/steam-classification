@@ -7,19 +7,28 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import re
 import csv
+import json
 
 def findWholeWord(w):
     return re.compile(r'\b({0})\b'.format(w), flags=re.IGNORECASE).search
 
 to_delete = ['soundtrack', 'art book', 'dlc']
 
-df = pd.read_csv('./playtime.csv')
-new_times = pd.read_csv('./output.csv')
-df['playtime_main'] = new_times['playtime_main']
-df['playtime_extras'] = new_times['playtime_extras']
-df = df.drop(columns=['playtime_completion'])
+df = pd.read_csv('./games_fixed_playtimes.csv')
+applist = df['app_id'].values.tolist()
+apps = list(map(str, applist))
+# apps = [str(applist)]
+print(apps)
+with open('applist.json', 'w', encoding='utf-8') as fout:
+          fout.seek(0)
+          fout.write(json.dumps(apps, indent=4, ensure_ascii=False))
+          fout.truncate()
+# new_times = pd.read_csv('./output.csv')
+# df['playtime_main'] = new_times['playtime_main']
+# df['playtime_extras'] = new_times['playtime_extras']
+# df = df.drop(columns=['playtime_completion'])
 
-df.to_csv('games_fixed_playtimes', index=False)
+# df.to_csv('games_fixed_playtimes', index=False)
 #extradf = pd.read_csv('./extra.csv')
 #df['playtime_main'] = float('nan')
 #df['playtime_extras'] = float('nan')
