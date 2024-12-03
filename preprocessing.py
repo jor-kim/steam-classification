@@ -17,23 +17,27 @@ def take(n, iterable):
 def findWholeWord(w):
     return re.compile(r'\b({0})\b'.format(w), flags=re.IGNORECASE).search
 
-df = pd.read_csv('./games_fixed_playtimes.csv')
-with open('./games.json', encoding='utf-8') as f:
+with open('./redo_games.json', encoding='utf-8') as f:
     d = json.load(f)
 df = pd.DataFrame(d)
 df = df.transpose()
-df = df.sort_values('name')
+df_keys = pd.DataFrame(d.keys(), columns=['app_id'])
+#df = pd.concat([df_keys, df], axis=1)
 
+df = df.sort_values('name')
+df = df.reset_index()
+print(df)
 
 tags_dict = df['tags'].values
 tags_top_3 = list()
 for tag in tags_dict:
-    temp = take(3, tag)
+    temp = take(7, tag)
     if (len(temp) == 0):
-        break
+        tags_top_3.append(['','','','','','',''])
+        continue
     temp_len = len(temp)
     i = 0
-    while len(temp) < 3:
+    while len(temp) < 7:
         temp.append(temp[i%temp_len])
         i += 1
     tags_top_3.append(temp)
@@ -41,20 +45,67 @@ print(tags_dict[0])
 print(tags_top_3[0])
 tags_array = np.array(tags_top_3)
 print(tags_array)
-df2 = pd.DataFrame(tags_array, columns=['tag1', 'tag2', 'tag3'])
+df2 = pd.DataFrame(tags_array, columns=['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7'])
+#df2.to_csv('tags_redo.csv', index=False)
+print(df2)
+
+nan = df2[df2['tag1'].isna()]
+#nan = list(map(str,nan['app_id'].tolist()))
+print(len(nan))
+
+# games_df = pd.read_csv('./games_final_reduction.csv')
+# games_df = pd.concat([games_df, df2], axis=1)
+# print(games_df)
+# games_df.to_csv('tags.csv', index=False)
 
 # tags_df = pd.read_csv('./tags.csv')
 # nan = tags_df[tags_df['tag1'].isna()]
 # nan = list(map(str,nan['app_id'].tolist()))
+# print(len(nan))
 # with open('nan_tags.json', 'w', encoding='utf-8') as f:
 #     json.dump(nan, f, ensure_ascii=False, indent=4)
 # print(nan)
 #.to_json('nan_tags.json', index=False)
 
-games_df = pd.read_csv('./games_final_reduction.csv')
-games_df = pd.concat([games_df, df2], axis=1)
-print(games_df)
-games_df.to_csv('tags.csv', index=False)
+# genres = df['genres']
+# genres_top_3 = list()
+# for genre_list in genres:
+#     temp = list()
+#     genre_len = len(genre_list)
+#     i = 0
+#     if (genre_len == 0):
+#         genres_top_3.append(['', '', ''])
+#         continue
+#     while len(temp) < 3:
+#         genre = genre_list[i%genre_len]
+#         if (genre_len > 3 and (genre == "Indie" or genre == "Free To Play")):
+#             i += 1
+#             continue
+#         temp.append(genre)
+#         i += 1
+#     genres_top_3.append(temp)
+# print(genres[0])
+# print(genres_top_3[0])
+# genres_array = np.array(genres_top_3)
+# print(genres_array)
+# df2 = pd.DataFrame(genres_array, columns=['genre1', 'genre2', 'genre3'])
+
+# tags_df = pd.read_csv('./genre.csv')
+# nan = tags_df[tags_df['genre1'].isna()]
+# nan = list(map(str,nan['app_id'].tolist()))
+# i = 0
+# for id in nan:
+#     print("{0}: {1}".format(i, id))
+#     i += 1
+# with open('nan_tags.json', 'w', encoding='utf-8') as f:
+#     json.dump(nan, f, ensure_ascii=False, indent=4)
+# print(nan)
+#.to_json('nan_tags.json', index=False)
+
+# games_df = pd.read_csv('./tags.csv')
+# games_df = pd.concat([games_df, df2], axis=1)
+# print(games_df)
+# games_df.to_csv('genre.csv', index=False)
 
 # games_df = pd.read_csv('./games_fixed_playtimes.csv')
 # exclude_df = pd.read_json('./scrapper for our info/discarted.json')
