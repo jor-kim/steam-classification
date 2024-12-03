@@ -8,21 +8,68 @@ import matplotlib.pyplot as plt
 import re
 import csv
 import json
+from itertools import islice
+
+def take(n, iterable):
+    """Return the first n items of the iterable as a list."""
+    return list(islice(iterable, n))
 
 def findWholeWord(w):
     return re.compile(r'\b({0})\b'.format(w), flags=re.IGNORECASE).search
 
-to_delete = ['soundtrack', 'art book', 'dlc']
-
 df = pd.read_csv('./games_fixed_playtimes.csv')
-applist = df['app_id'].values.tolist()
-apps = list(map(str, applist))
-# apps = [str(applist)]
-print(apps)
-with open('applist.json', 'w', encoding='utf-8') as fout:
-          fout.seek(0)
-          fout.write(json.dumps(apps, indent=4, ensure_ascii=False))
-          fout.truncate()
+with open('./games.json', encoding='utf-8') as f:
+    d = json.load(f)
+df = pd.DataFrame(d)
+df = df.transpose()
+df = df.sort_values('name')
+
+
+tags_dict = df['tags'].values
+tags_top_3 = list()
+for tag in tags_dict:
+    temp = take(3, tag)
+    if (len(temp) == 0):
+        break
+    temp_len = len(temp)
+    i = 0
+    while len(temp) < 3:
+        temp.append(temp[i%temp_len])
+        i += 1
+    tags_top_3.append(temp)
+print(tags_dict[0])
+print(tags_top_3[0])
+tags_array = np.array(tags_top_3)
+print(tags_array)
+df2 = pd.DataFrame(tags_array, columns=['tag1', 'tag2', 'tag3'])
+
+# tags_df = pd.read_csv('./tags.csv')
+# nan = tags_df[tags_df['tag1'].isna()]
+# nan = list(map(str,nan['app_id'].tolist()))
+# with open('nan_tags.json', 'w', encoding='utf-8') as f:
+#     json.dump(nan, f, ensure_ascii=False, indent=4)
+# print(nan)
+#.to_json('nan_tags.json', index=False)
+
+games_df = pd.read_csv('./games_final_reduction.csv')
+games_df = pd.concat([games_df, df2], axis=1)
+print(games_df)
+games_df.to_csv('tags.csv', index=False)
+
+# games_df = pd.read_csv('./games_fixed_playtimes.csv')
+# exclude_df = pd.read_json('./scrapper for our info/discarted.json')
+# exclude_df = exclude_df.rename(columns={0: 'app_id'})
+# print(exclude_df)
+# games_df= games_df[~games_df['app_id'].isin(exclude_df['app_id'])]
+
+# exclude_df = pd.read_json('./scrapper for our info/notreleased.json')
+# exclude_df = exclude_df.rename(columns={0: 'app_id'})
+# games_df= games_df[~games_df.app_id.isin(exclude_df.app_id)]
+
+# games_df.to_csv('games_final_reduction.csv', index=False)
+
+
+
 # new_times = pd.read_csv('./output.csv')
 # df['playtime_main'] = new_times['playtime_main']
 # df['playtime_extras'] = new_times['playtime_extras']

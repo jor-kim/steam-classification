@@ -1,4 +1,4 @@
-app_id,title,date_release,win,mac,linux,rating,positive_ratio,user_reviews,price_final,steam_deck,playtime_main,playtime_extras,playtime_completion
+app_id,title,date_release,win,mac,linux,rating,positive_ratio,user_reviews,price_final,steam_deck,playtime_main,playtime_extras
 866510,!AnyWay!,2018-06-06,True,False,False,Mostly Positive,70,345,1.99,True,1.5,1.5
 861520,#AkiRobots,2020-12-04,True,True,True,Positive,93,15,7.99,True,5.5,5.5
 493790,#Archery,2017-12-19,True,False,False,Mixed,64,25,9.99,True,1.0,1.0
