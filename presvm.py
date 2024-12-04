@@ -38,6 +38,9 @@ def preprocess_data(dataset):
     df['Average Rating'] = df['Average Rating'].replace(rating_mapping)
     df['Average Rating'] = pd.to_numeric(df['Average Rating'], errors='coerce')
 
+    df['Average Rating'].fillna(df['Average Rating'].mean(), inplace=True)
+
+
     features = ['Average Rating', 'Ratio of positive reviews', '# of user reviews',
                 'Current price', 'Time to finish main story', 'Time to finish with extras']
     
@@ -49,6 +52,11 @@ def preprocess_data(dataset):
     X_scaled = scaler.fit_transform(X)
 
     y = np.where(df['Average Rating'] >= 75, 1, 0)
+
+    # missing_values = df.isnull().sum()
+    # print("Missing values in each column:")
+    # print(missing_values)
+
 
     # retain those indices
     X_train, X_test, y_train, y_test, train_idx, test_idx = train_test_split(
