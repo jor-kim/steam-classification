@@ -23,7 +23,9 @@ Links:
 
 ## **Data Preprocessing**
 
-We implemented multiple proposed pre-processing methods. Firstly, we cleaned the dataset via removing irrelevant data points such as duplicate games, soundtracks, art books, and software. This required combing the dataset algorithmically as well as manually to find keywords that would indicate superfluous data. Furthermore, we removed unimportant dimensions that we did not expect to influence the quality of the recommendations from the prior dataset, such as discounts and augmented prices.  The Kaggle dataset we were using was far from perfect for providing us relevant information as we began to analyze it. Therefore, we also added additional quantitative dimensions, such as playtime, to the dataset by integrating data from the website How Long to Beat. This required additional data-scraping through How Long to Beat’s API. Finally, as a large proportion of our data turned out to not have sufficient data, we deleted these points such as to not overgeneralize our data, and to cull our data set further as to not have too many values. Values assumed to be invalid or inaccurate were also cleaned and edited to be more accurate, such as the playtime of a game showing to take longer to complete the main story than completing all side-quests due to the user driven nature of How Long to Beat. 
+We implemented multiple proposed pre-processing methods. Firstly, we cleaned the dataset via removing irrelevant data points such as duplicate games, soundtracks, art books, and software. This required combing the dataset algorithmically as well as manually to find keywords that would indicate superfluous data. Furthermore, we removed unimportant dimensions that we did not expect to influence the quality of the recommendations from the prior dataset, such as discounts and augmented prices.  The Kaggle dataset we were using was far from perfect for providing us relevant information as we began to analyze it. Therefore, we also added additional quantitative dimensions, such as playtime, to the dataset by integrating data from the website How Long to Beat. This required additional data-scraping through How Long to Beat’s API. Additionally, we scrapped Steam itself to find tags and genres for additional features. Finally, as a large proportion of our data turned out to not have sufficient data, we deleted these points such as to not overgeneralize our data, and to cull our data set further as to not have too many values. Values assumed to be invalid or inaccurate were also cleaned and edited to be more accurate, such as the playtime of a game showing to take longer to complete the main story than completing all side-quests due to the user driven nature of How Long to Beat. 
+
+We then proceeded to encode the categorical variables as numerical values, and added scalers to certain feature columns to center the data and account for outliers. We also performed dimensionality reduction in order to choose the features that provided the most information. While we had spreadsheets with all tags and genres assigned to each game, the curse of dimensionality proved to be too much even when performing reduction, resulting in us removing this from our dataset.
 
 ## **Algorithms / Models**
 
@@ -46,29 +48,34 @@ We expect to find clusters of games that will allow us to group existing games a
 ## **Naive Bayes:**
 ![image](new_cm.png "Confusion Matrix")
 
-- **Quantitative Metrics:** The quantitative metrics we found were the accuracy, Cohen Kappa, and V-Measure score of this model.  
+- **Quantitative Metrics:**  
   - **Accuracy:** 88.62%  
   - **Cohen Kappa:** 84.99%  
   - **V-Measure:** 72.68%  
 - **Analysis of Algorithm / Model:** Our implementation worked fairly well, ending up with high scores in our quantitative measures indicating our model works well. We ended up with an accuracy of 87.87% for our training data and 88.62% for our testing data, indicating that there is no concern of underfitting or overfitting while working accurately. The high Cohen Kappa score serves as another good indication of the accuracy of our model as it agrees with the testing data set. Finally, our V-Measure Score indicates that our data is accurately clustering data points together.
 
 ## **GMM:**
+
 ![image](gmm.png "Gaussian Mixture Model")
+
 - **Quantitative Metrics:**   
-  - **Accuracy:**  
-  - **Cohen Kappa:**   
-  - **V-Measure:**  
-- **Analysis of Algorithm / Model:** Our implementation of this model did not work well. We decided to set the number of clusters to two, with the two clusters being if we should recommend the game or not given a certain model. For evaluating the model based on quantitative metrics, we created a model based on our training data and one based on our testing data. We then used both models to predict the labels based on the testing data and compared the two based on our quantitative metrics. This had mixed results; while our V-Measure score indicates that our data is accurately clustering data points together, and our accuracy seems to indicate agreement between the two models, the Cohen Kappa score heavily changed depending on the training and testing data and how they were generated.
+  - **Accuracy:** 98.43%  
+  - **Cohen Kappa:** 96.67%  
+  - **V-Measure:** 88.43%  
+- **Analysis of Algorithm / Model:** Our implementation of this model did not work well. We decided to set the number of clusters to two, with the two clusters being if we should recommend the game or not given a certain model. For evaluating the model based on quantitative metrics, we created a model based on our training data and one based on our testing data. We then used both models to predict the labels based on the testing data and compared the two based on our quantitative metrics. This had mixed results; while our V-Measure score indicates that our data is accurately clustering data points together, and our accuracy seems to indicate agreement between the two models, the Cohen Kappa score heavily changed depending on the training and testing data and how they were generated. This was likely due to improper handling of the various parameters and a lack of actual ground truths for classification and appropriate comparison.
 
 ## **SVM:**
 
+![image](svm.png "Support Vector Machine")
 - **Quantitative Metrics:**   
-  - **Accuracy:**  
-  - **Cohen Kappa:**   
-  - **V-Measure:**  
-- **Analysis:** Our implementation of SVM was both good and bad. Based on the decided upon features, the SVM implementation works well in predicting the quality of a game as well as finding similar games on both sides of the hyperplane. It implements hyperparameter tuning to help mitigate overfitting and ensure better generalization. The data preprocessing is done well in many areas, properly handling missing values, converting all labels into numerical values and scaling features. However, there are a few issues with our data preprocessing. Our choice of features is limited and flawed, not being able to provide an accurate enough predictor as could be possible with a greater range of features. While we properly handle the case of missing values, dropping data is possibly unnecessary as we could alternatively handle it through imputation. Finding a more dynamic feature set would greatly help this implementation of SVM. In addition to this, our quantitative metrics suffer from the problems with the feature set, and our implementation is extremely overfitted, resulting in near-perfect metrics across the board.
+  - **Accuracy:** 100%  
+  - **Cohen Kappa:** 98.78%  
+  - **Average Distance:** 5.7188  
+- **Analysis:** Our implementation of SVM was both good and bad. Based on the decided upon features, the SVM implementation works well in predicting the quality of a game as well as finding similar games on both sides of the hyperplane. It implements hyperparameter tuning to help mitigate overfitting and ensure better generalization. The data preprocessing is done well in many areas, properly handling missing values, converting all labels into numerical values and scaling features. However, there are a few issues with our data preprocessing. Our choice of features is limited and flawed, not being able to provide an accurate enough predictor as could be possible with a greater range of features. While we properly handle the case of missing values, dropping data is possibly unnecessary as we could alternatively handle it through imputation. Finding a more dynamic feature set would greatly help this implementation of SVM. In addition to this, our quantitative metrics suffer from the problems with the feature set, and our implementation is extremely overfitted, resulting in near-perfect metrics across the board. Data leakage seems to be a problem in this implementation as well. The next steps in our SVM implementation would be to reconsider and greatly expand the feature set chosen, as that is where the majority of our issues reside.
 
 ## **Comparison**
+
+While Naive Bayes performed exceedingly well, our implementation of GMM and SVM left a lot to be desired. We were unable to get these models to accurately classify games such that good recommendations could be provided given a player’s previously played cluster of games. While both Naive Bayes and GMM are fast methods of attempting to classify data, SVM can be better at classifying the large datasets given the large amount of information we had to work with. We were unable to tune the parameters to be able to accomplish this, however. Similarly, Naive Bayes runs into an issue of assuming feature independence when the features of a game are not, though can be, so. 
 
 # **References**
 
