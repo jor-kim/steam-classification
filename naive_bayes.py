@@ -10,8 +10,11 @@ from sklearn.model_selection import cross_val_score
 
 
 
-dataset = 'games_fixed_playtimes.csv'
+dataset = 'games_final_reduction.csv'
 df = pd.read_csv(dataset, header=None)
+
+df = df.fillna(0)
+print(df.isnull().any().any())
 
 # Removed , 'Time to finish 100%' from the end of the list as there is an element mismatch
 column_names = ['Game ID', 'Game Title', 'Release Date', 'Does game run on Windows?',
@@ -26,13 +29,13 @@ df.columns = column_names
 GameID = df['Game ID']
 GameTitle = df['Game Title']
 
-df['Release Date'] = pd.to_datetime(df['Release Date'])
+df['Release Date'] = pd.to_datetime(df['Release Date'][1:])
 df['Year'] = df['Release Date'].dt.year
 df['Month'] = df['Release Date'].dt.month
 df['Day'] = df['Release Date'].dt.day
 
 X = df.drop(['Game ID', 'Game Title', 'Release Date', 'Average Rating'], axis=1)
-print(X)
+# print(X)
 y = df['Average Rating']
 
 
@@ -74,7 +77,7 @@ X_test = encoder.transform(X_test)
 X_train.replace({False: 0, True: 1}, inplace=True)
 X_test.replace({False: 0, True: 1}, inplace=True)
 
-print(X_train)
+# print(X_train)
 
 cols = X_train.columns
 
@@ -83,8 +86,8 @@ X_test = X_test.abs()
 
 from sklearn import preprocessing
 
-print(X_train)
-print(X_train.shape)
+# print(X_train)
+# print(X_train.shape)
 
 from sklearn.preprocessing import RobustScaler
 scaler = RobustScaler()
@@ -106,14 +109,20 @@ X_test = pd.DataFrame(X_test, columns=[cols])
 #X_train = pd.DataFrame(X_train, columns=[cols])
 #X_test = pd.DataFrame(X_test, columns=[cols])
 
+X_train = X_train.fillna(0)
+y_train = y_train.fillna(0)
+X_test = X_test.fillna(0)
 normalizer = preprocessing.Normalizer(norm='l2')
 X_train = normalizer.fit_transform(X_train, y_train)
 X_test = normalizer.transform(X_test)
 X_train = pd.DataFrame(X_train, columns=[cols])
 X_test = pd.DataFrame(X_test, columns=[cols])
 
-#from sklearn.feature_selection import SelectKBest
-#from sklearn.feature_selection import f_classif
+# print(X_train)
+# print(X_test)
+
+from sklearn.feature_selection import SelectKBest
+from sklearn.feature_selection import f_classif
 
 from sklearn.feature_selection import RFECV
 from sklearn.linear_model import LogisticRegression
@@ -184,11 +193,11 @@ plt.tight_layout()  # To ensure everything fits without overlap
 # Show the plot
 plt.show()
 
-#sns.heatmap(cm_matrix, annot=True, fmt='d', cmap='YlGnBu')
+sns.heatmap(cm_matrix, annot=True, fmt='d', cmap='YlGnBu')
 
-#cross_scores = cross_val_score(gnb, X_train, y_train, cv = 10, scoring='accuracy')
+cross_scores = cross_val_score(gnb, X_train, y_train, cv = 10, scoring='accuracy')
 
-#print('Cross-validation scores:{}'.format(cross_scores))
-# print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(y_test[:, 1], y_pred[:, 1])))
-# print('Top K Accuracy Score: {0:0.4f}'.format(top_k_accuracy_score(y_test[:, 1], y_pred[:, 1])))
-# print('V-Measure Score: {0:0.4f}'.format(v_measure_score(y_test[:, 1], y_pred[:, 1])))
+print('Cross-validation scores:{}'.format(cross_scores))
+print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(y_test[:, 1], y_pred[:, 1])))
+print('Top K Accuracy Score: {0:0.4f}'.format(top_k_accuracy_score(y_test[:, 1], y_pred[:, 1])))
+print('V-Measure Score: {0:0.4f}'.format(v_measure_score(y_test[:, 1], y_pred[:, 1])))
