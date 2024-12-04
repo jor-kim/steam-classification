@@ -75,12 +75,12 @@ print("\nClosest game in the dataset:")
 print(closest_game[['Game Title', 'Average Rating', '# of user reviews', 'Time to finish main story']])
 
 # correlation heatmap
-plt.figure(figsize=(10, 8))
-corr_matrix = df[['Average Rating', 'Ratio of positive reviews', '# of user reviews',
-                  'Current price', 'Time to finish main story', 'Time to finish with extras']].corr()
-sns.heatmap(corr_matrix, annot=True, fmt=".2f", cmap="coolwarm")
-plt.title('Correlation Heatmap')
-plt.show()
+# plt.figure(figsize=(10, 8))
+# corr_matrix = df[['Average Rating', 'Ratio of positive reviews', '# of user reviews',
+#                   'Current price', 'Time to finish main story', 'Time to finish with extras']].corr()
+# sns.heatmap(corr_matrix, annot=True, fmt=".2f", cmap="coolwarm")
+# plt.title('Correlation Heatmap')
+# plt.show()
 
 # analyze closest games
 distances = euclidean_distances(new_game_scaled, X_train).flatten()
