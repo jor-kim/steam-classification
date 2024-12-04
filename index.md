@@ -46,12 +46,12 @@ These analyses will yield the following metrics:
 We expect to find clusters of games that will allow us to group existing games and theoretical games that are searched. We’ll also identify what classifications are made to games that may not have proper classification prior.
 
 ## **Naive Bayes:**
-![image](new_cm.png "Confusion Matrix")
+![image](nb_confusion_matrix.png "Confusion Matrix")
 
 - **Quantitative Metrics:**  
-  - **Accuracy:** 88.62%  
-  - **Cohen Kappa:** 84.99%  
-  - **V-Measure:** 72.68%  
+  - **Accuracy:** 98.37%
+  - **Cohen Kappa:** 97.87%
+  - **V-Measure:** 94.55%
 - **Analysis of Algorithm / Model:** Our implementation worked fairly well, ending up with high scores in our quantitative measures indicating our model works well. We ended up with an accuracy of 87.87% for our training data and 88.62% for our testing data, indicating that there is no concern of underfitting or overfitting while working accurately. The high Cohen Kappa score serves as another good indication of the accuracy of our model as it agrees with the testing data set. Finally, our V-Measure Score indicates that our data is accurately clustering data points together.
 
 ## **GMM:**
