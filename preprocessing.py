@@ -2,7 +2,7 @@
 import pandas as pd
 import scipy
 import numpy as np
-from sklearn.preprocessing import MinMaxScaler
+from sklearn.preprocessing import MinMaxScaler, OneHotEncoder
 import seaborn as sns
 import matplotlib.pyplot as plt
 import re
@@ -17,46 +17,88 @@ def take(n, iterable):
 def findWholeWord(w):
     return re.compile(r'\b({0})\b'.format(w), flags=re.IGNORECASE).search
 
-with open('./redo_games.json', encoding='utf-8') as f:
-    d = json.load(f)
-df = pd.DataFrame(d)
-df = df.transpose()
-df_keys = pd.DataFrame(d.keys(), columns=['app_id'])
-#df = pd.concat([df_keys, df], axis=1)
+df = pd.read_csv('./tags_encoded.csv')
+df = df.drop(['untitled'], axis=1)
+df.to_csv('tags_encoded.csv', index=False)
+# unique_tags = pd.unique(df[['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7', 'genre1', 'genre2', 'genre3']].values.ravel('K'))
+# tags = df[['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7', 'genre1', 'genre2', 'genre3']].values
+# #freq_encoded = df[['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7']].map(df[['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7']].value_counts())
+# print(len(unique_tags))
+# print(tags)
 
-df = df.sort_values('name')
-df = df.reset_index()
-print(df)
+# onehot_encoder = OneHotEncoder(sparse_output=False, categories=[unique_tags.tolist()])
+# encoded = onehot_encoder.fit_transform(np.array(tags.ravel('K')).reshape(-1, 1))
+# print(encoded)
+# print(encoded.shape)
+# encoded = np.array_split(encoded, 10)
+# print(encoded)
+# print(encoded[0].shape)
+# tag_encode = np.zeros((27018, 448))
+# for i in range(10):
+#     tag_encode += encoded[i]
 
-tags_dict = df['tags'].values
-tags_top_3 = list()
-for tag in tags_dict:
-    temp = take(7, tag)
-    if (len(temp) == 0):
-        tags_top_3.append(['','','','','','',''])
-        continue
-    temp_len = len(temp)
-    i = 0
-    while len(temp) < 7:
-        temp.append(temp[i%temp_len])
-        i += 1
-    tags_top_3.append(temp)
-print(tags_dict[0])
-print(tags_top_3[0])
-tags_array = np.array(tags_top_3)
-print(tags_array)
-df2 = pd.DataFrame(tags_array, columns=['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7'])
-#df2.to_csv('tags_redo.csv', index=False)
-print(df2)
+# tag_encode = np.where(tag_encode != 0, 1, 0)
+# print(tag_encode)
+# tag_df = pd.DataFrame(tag_encode, columns=unique_tags)
+# df = df.drop(['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7', 'genre1', 'genre2', 'genre3'], axis=1)
+# new_df = pd.concat([df, tag_df], axis=1)
+# new_df.to_csv('tags_encoded.csv', index=False)
 
-nan = df2[df2['tag1'].isna()]
-#nan = list(map(str,nan['app_id'].tolist()))
-print(len(nan))
+#print(games_df.isnull().sum().sum())
 
-# games_df = pd.read_csv('./games_final_reduction.csv')
-# games_df = pd.concat([games_df, df2], axis=1)
+# with open('./redo_games.json', encoding='utf-8') as f:
+#     d = json.load(f)
+# df = pd.DataFrame(d)
+# df = df.transpose()
+# df_keys = pd.DataFrame(d.keys(), columns=['app_id'])
+# #df = pd.concat([df_keys, df], axis=1)
+
+# df = df.sort_values('name')
+# df = df.reset_index()
+# print(df)
+
+# tags_dict = df['tags'].values
+# tags_top_3 = list()
+# for tag in tags_dict:
+#     temp = take(7, tag)
+#     if (len(temp) == 0):
+#         tags_top_3.append(['','','','','','',''])
+#         continue
+#     temp_len = len(temp)
+#     i = 0
+#     while len(temp) < 7:
+#         temp.append(temp[i%temp_len])
+#         i += 1
+#     tags_top_3.append(temp)
+# print(tags_dict[0])
+# print(tags_top_3[0])
+# tags_array = np.array(tags_top_3)
+# print(tags_array)
+# df2 = pd.DataFrame(tags_array, columns=['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7'])
+# #df2.to_csv('tags_redo.csv', index=False)
+# games_df = pd.concat([df['index'], df2], axis=1)
 # print(games_df)
-# games_df.to_csv('tags.csv', index=False)
+
+# not_nan = games_df[~games_df['tag1'].eq('')]
+# not_nan = not_nan.rename(columns={'index': 'app_id'})
+
+# #nan = list(map(str,nan['app_id'].tolist()))
+# print(not_nan['app_id'].values)
+# applist = list(map(np.int64, not_nan['app_id'].values))
+# print(applist)
+
+# games_df = pd.read_csv('./genre.csv')
+# print(type(games_df['app_id'][0]))
+# #games_df = pd.concat([games_df, df2], axis=1)
+# taglist = ["tag1","tag2","tag3","tag4","tag5","tag6","tag7"]
+# i = 0
+# for x in applist:
+#     j = 0
+#     for tag in taglist:
+#         games_df.loc[games_df['app_id'] == x, tag] = not_nan.iloc[i][tag]
+#     i += 1
+# print(games_df)
+# games_df.to_csv('testing.csv', index=False)
 
 # tags_df = pd.read_csv('./tags.csv')
 # nan = tags_df[tags_df['tag1'].isna()]
