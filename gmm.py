@@ -8,20 +8,40 @@ import pandas as pd
 from sklearn import preprocessing
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
+from sklearn.preprocessing import OrdinalEncoder
 
 
+dataset = "tags_encoded.csv"
+df = pd.read_csv(dataset)
 
-dataset = "games_final_reduction.csv"
-df = pd.read_csv(dataset, header = 0)
+GameID = df['app_id']
+GameTitle = df['title']
 
+df['date_release'] = pd.to_datetime(df['date_release'])
+df['Year'] = df['date_release'].dt.year
+df['Month'] = df['date_release'].dt.month
+df['Day'] = df['date_release'].dt.day
 
-column_names = ['Game ID', 'Game Title', 'Release Date', 'Does game run on Windows?',
-                'Does game run on Mac?', 'Does game run on Linux?', 'Average Rating',
-                'Ratio of positive reviews', '# of user reviews', 'Current price',
-                'Does game run on Steam Deck?', 'Time to finish main story',
-                'Time to finish with extras']
-df.columns = column_names
-df = df.drop(['Game ID', 'Game Title', 'Release Date', 'Average Rating', 'Does game run on Steam Deck?'], axis=1)
+list_rating = df['rating'].to_list()
+arr_rating = np.array(list_rating).reshape(-1, 1)
+
+ordinal_encoder = OrdinalEncoder(categories=[['Overwhelmingly Negative', 'Very Negative', 'Negative', 'Mostly Negative', 'Mixed', 'Mostly Positive', 'Positive', 'Very Positive', 'Overwhelmingly Positive']])
+arr_rating = ordinal_encoder.fit_transform(np.array(list_rating).reshape(-1, 1))
+df['rating'] = arr_rating
+
+df['win'] = df['win'].astype(int)
+df['mac'] = df['mac'].astype(int)
+df['linux'] = df['linux'].astype(int)
+
+df = df.drop(['app_id', 'title', 'date_release', 'rating', 'steam_deck'], axis = 1)
+
+# column_names = ['Game ID', 'Game Title', 'Release Date', 'Does game run on Windows?',
+#                 'Does game run on Mac?', 'Does game run on Linux?', 'Average Rating',
+#                 'Ratio of positive reviews', '# of user reviews', 'Current price',
+#                 'Does game run on Steam Deck?', 'Time to finish main story',
+#                 'Time to finish with extras', "tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7"]
+# df.columns = column_names
+# df = df.drop(['app id', 'Game Title', 'Release Date', 'Average Rating', 'Does game run on Steam Deck?'], axis=1)
 
 normalizer = preprocessing.Normalizer(norm='l2')
 df = normalizer.fit_transform(df)
@@ -38,12 +58,13 @@ gmm.fit(X_train)
 labels = gmm.predict(X_train)
 # print(labels)
 frame = pd.DataFrame(X_train)
-frame['cluster'] = labels
+frame[458] = labels
+print(frame.columns)
 # print(frame.columns)
 
-frame.columns = ['Does game run on Windows?',
-                'Does game run on Mac?', 'Does game run on Linux?', 'Ratio of positive reviews', '# of user reviews', 'Current price', 'Time to finish main story',
-                'Time to finish with extras', 'cluster']
+# frame.columns = ['Does game run on Windows?',
+#                 'Does game run on Mac?', 'Does game run on Linux?', 'Ratio of positive reviews', '# of user reviews', 'Current price', 'Time to finish main story',
+#                 'Time to finish with extras', 'cluster']
 
 # Visualizing GMM despite having multiple parameters using 2 components
 pca = PCA(n_components = 2)
@@ -55,7 +76,7 @@ dataset_pca = pd.DataFrame(abs(pca.components_), columns=frame.columns, index=['
 # print(dataset_pca)
 
 # Plotting dataset
-sns.scatterplot(x = 'pca1', y = 'pca2', hue = frame['cluster'], data = results)
+sns.scatterplot(x = 'pca1', y = 'pca2', hue = frame[458], data = results)
 plt.show()
 
 # test_labels = gmm.predict(X_test)
@@ -76,6 +97,6 @@ trainLabels = gmm.predict(X_test)
 print(testLabels)
 print(trainLabels)
 
-print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(testLabels, trainLabels)))
 print('Model accuracy score: {0:0.4f}'.format(accuracy_score(testLabels, trainLabels)))
+print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(testLabels, trainLabels)))
 print('V-Measure Score: {0:0.4f}'.format(v_measure_score(testLabels, trainLabels)))
