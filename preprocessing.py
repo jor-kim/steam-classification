@@ -18,8 +18,17 @@ def findWholeWord(w):
     return re.compile(r'\b({0})\b'.format(w), flags=re.IGNORECASE).search
 
 df = pd.read_csv('./tags_encoded.csv')
-df = df.drop(['untitled'], axis=1)
-df.to_csv('tags_encoded.csv', index=False)
+num_samples = df.shape[0]
+num_features = df.shape[1]
+
+cols = df.iloc[:,14:]
+print(cols)
+print((num_samples/100))
+cols = cols[cols.columns[cols.sum() <= (num_samples/70)]]
+print(cols.columns.str)
+print(df)
+df= df.drop(cols.columns, axis=1)
+df.to_csv('tags_encoded_fixed.csv', index=False)
 # unique_tags = pd.unique(df[['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7', 'genre1', 'genre2', 'genre3']].values.ravel('K'))
 # tags = df[['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7', 'genre1', 'genre2', 'genre3']].values
 # #freq_encoded = df[['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7']].map(df[['tag1', 'tag2', 'tag3', 'tag4', 'tag5', 'tag6', 'tag7']].value_counts())

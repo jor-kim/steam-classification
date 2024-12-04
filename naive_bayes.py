@@ -105,7 +105,6 @@ X = pd.DataFrame(X, columns=[ct.get_feature_names_out(cols)])
 cols = X.columns.values
 
 print(X)
-print(cols)
 
 quantile_transformer = preprocessing.QuantileTransformer(random_state=0)
 X = quantile_transformer.fit_transform(X, y)
@@ -125,22 +124,9 @@ print(X)
 
 # print(X)
 
-pca = PCA(n_components=100)
-pca.fit_transform(X)
-component_weights = pca.components_
-# Create a mapping between component weights and feature names
-feature_weights_mapping = {}
-for i, component in enumerate(component_weights):
-    component_feature_weights = zip(cols, component)
-    sorted_feature_weight = sorted(
-        component_feature_weights, key=lambda x: abs(x[1]), reverse=True)
-    feature_weights_mapping[f"Component {i+1}"] = sorted_feature_weight
-
-feature_list = list()
-for feature, weight in feature_weights_mapping.items():
-    feature_list.append(feature)
-
-X = pd.DataFrame(X, columns=feature_list)
+#pca = PCA(n_components=20)
+#X = pca.fit_transform(X)
+#X = pd.DataFrame(X)
 
 print(X)
 
@@ -154,10 +140,6 @@ from sklearn.feature_selection import RFECV
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0, shuffle=True)
-
-naive_bayes = GaussianNB()
-
 min_features_to_select = 1  # Minimum number of features to consider
 clf = LogisticRegression(max_iter=200)
 cv = StratifiedKFold(5)
@@ -170,7 +152,16 @@ rfecv = RFECV(
     min_features_to_select=min_features_to_select,
     n_jobs=2,
 )
-X_train = rfecv.fit_transform(X_train, y_train)
+X = rfecv.fit_transform(X, y)
+
+X = pd.DataFrame(X, columns=rfecv.get_feature_names_out(cols))
+X.to_csv('preprocessed.csv', index=False)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0, shuffle=True)
+
+naive_bayes = GaussianNB()
+
+
 
 #print(f"Optimal number of features: {rfecv.n_features_}")
 
@@ -228,6 +219,6 @@ sns.heatmap(cm_matrix, annot=True, fmt='d', cmap='YlGnBu')
 cross_scores = cross_val_score(gnb, X_train, y_train, cv = 10, scoring='accuracy')
 
 print('Cross-validation scores:{}'.format(cross_scores))
-print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(y_test[:, 1], y_pred[:, 1])))
+print('Cohen Kappa Score: {0:0.4f}'.format(cohen_kappa_score(y_test, y_pred)))
 #print('Top K Accuracy Score: {0:0.4f}'.format(top_k_accuracy_score(y_test[:, 1], y_pred[:, 1])))
-print('V-Measure Score: {0:0.4f}'.format(v_measure_score(y_test[:, 1], y_pred[:, 1])))
+print('V-Measure Score: {0:0.4f}'.format(v_measure_score(y_test, y_pred)))
